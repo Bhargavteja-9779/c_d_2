@@ -24,7 +24,7 @@ For test year Y and validation year v = Y-1:
 The chosen configuration is refitted on all data before Y and scored once on Y.
 
 ## Learners and grids
-LightGBM (800 configurations) and an extreme learning machine (360 configurations).
+LightGBM (640 configurations) and an extreme learning machine (360 configurations).
 Every configuration is trained for every split, so all optimisers can be replayed
 on identical, complete error tables.
 
