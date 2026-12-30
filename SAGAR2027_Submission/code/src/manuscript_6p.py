@@ -75,7 +75,10 @@ def main():
     p23 = R["P2_vs_P3_only"]
     g2, g1 = X["gain_over_default_P2"]["mean"], X["gain_over_default_P1"]["mean"]
 
-    doc = lncs.Paper("Optimiser or Validation Window?")
+    # author details stay out of the repository: with data/authors.json the filled copy goes to manuscript/final/
+    private = data.ROOT / "data" / "authors.json"
+    who = json.loads(private.read_text()) if private.exists() else {}
+    doc = lncs.Paper("Optimiser or Validation Window?", who.get("running", "[Author names]"))
     doc.front(
         "Optimiser or Validation Window? Metaheuristic Hyperparameter Tuning for Day-Ahead Load, Solar and "
         "Wind Forecasting",
@@ -93,7 +96,8 @@ def main():
         "boosted-tree forecasters, covering a full year in validation matters more than choosing a more "
         "elaborate optimiser.",
         "Hyperparameter optimisation, Metaheuristics, Time-series validation, Load forecasting, "
-        "Renewable energy forecasting.")
+        "Renewable energy forecasting.",
+        **{k: who[k] for k in ("authors", "addresses") if k in who})
 
     doc.h1("Introduction")
     doc.p("Short-term forecasts of electricity demand and of solar and wind generation support unit "
@@ -252,15 +256,18 @@ def main():
           "conclusion, for boosted trees a short recent hold-out cost more than the choice among the seven "
           "search algorithms could recover; among full-year protocols the differences were small, and for the "
           "ELM the comparison was inconclusive.")
-    doc.small("**Data and code availability.** Data: Open Power System Data [@opsd2020]. Code and results: "
-              "[repository link].")
-    doc.small("**Acknowledgments.** [Funding source, or delete this paragraph.] An AI assistant (Claude Code, "
-              "Anthropic) was used to design and implement the experiments, run the analysis and draft the "
-              "manuscript. [Authors: confirm you have checked the work and take responsibility for it.]")
+    doc.small("**Data and code availability.** Data: Open Power System Data [@opsd2020]. Code and results are "
+              "available from the corresponding author on request.")
+    doc.small("**Acknowledgments.** This study received no funding. An AI assistant (Claude Code, Anthropic) was "
+              "used to design and implement the experiments, run the analysis and draft the manuscript. The "
+              "authors are responsible for the content of the article.")
     doc.small("**Disclosure of Interests.** The authors have no competing interests to declare that are "
-              "relevant to the content of this article. [Confirm.]")
+              "relevant to the content of this article.")
     doc.references()
     out = MS / "SAGAR2027_Manuscript_template.docx"
+    if who:
+        out = MS / "final" / "SAGAR2027_paper.docx"
+        out.parent.mkdir(exist_ok=True)
     pages = doc.save(out)
     print("written", out, "pages", pages, "references", len(doc.cited))
 
