@@ -42,6 +42,13 @@ python src/manuscript_short.py
 Builds the 7-page version, `manuscript/SAGAR2027_Manuscript_short.docx`, from the same results.
 
 ```bash
+python src/manuscript_6p.py
+```
+
+Builds the 6-page version in the conference template. Put the template from the organisers at
+`data/template.docx` (it is not redistributed here); LibreOffice is needed for the page count.
+
+```bash
 pytest -q
 ```
 
