@@ -105,15 +105,23 @@ class ELMFamily:
 FAMILIES = {"lgb": LGBFamily, "elm": ELMFamily}
 
 
-def run_cell(job):
-    """All splits of one (task, learner). Models with the same training cut are reused."""
+def standard_features(task):
+    s, tz = data.load_series(task)
+    X, y, idx, _ = data.build_features(s, tz)
+    return X, y, idx
+
+
+def run_cell(job, load=standard_features, cache=CACHE, keep_val=False):
+    """All splits of one (task, learner). Models with the same training cut are reused.
+
+    keep_val also stores the P2 (validation-year) predictions of every configuration.
+    """
     task, learner, years = job
-    out_file = CACHE / f"{task}_{learner}.npz"
+    out_file = cache / f"{task}_{learner}.npz"
     if out_file.exists():
         return task, learner, 0.0
     t0 = time.time()
-    s, tz = data.load_series(task)
-    X, y, idx, _ = data.build_features(s, tz)
+    X, y, idx = load(task)
     plans = {yr: data.splits(idx, yr) for yr in years}
 
     # group evaluation indices by identical training set so each model is fitted once
@@ -137,6 +145,8 @@ def run_cell(job):
             cnt[key] = cnt.get(key, 0) + len(ev)
             if proto == "test":
                 preds[yr] = P[:, cols]
+            if proto == "P2" and keep_val:
+                preds[f"val_{yr}"] = P[:, cols]
 
     save = {}
     for yr in years:
@@ -149,7 +159,12 @@ def run_cell(job):
         save[f"y_{yr}"] = y[te]
         save[f"time_{yr}"] = idx[te].tz_localize(None).values.astype("datetime64[h]").astype(np.int64)
         save[f"level_{yr}"] = level
-    CACHE.mkdir(exist_ok=True)
+        if keep_val:
+            ev = plans[yr]["P2"][0][1]
+            save[f"val_pred_{yr}"] = preds[f"val_{yr}"]
+            save[f"val_y_{yr}"] = y[ev]
+            save[f"val_time_{yr}"] = idx[ev].tz_localize(None).values.astype("datetime64[h]").astype(np.int64)
+    cache.mkdir(parents=True, exist_ok=True)
     tmp = out_file.with_suffix(".tmp.npz")
     np.savez(tmp, **save)
     tmp.rename(out_file)
