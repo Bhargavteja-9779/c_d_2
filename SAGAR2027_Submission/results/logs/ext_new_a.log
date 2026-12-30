@@ -10,3 +10,15 @@ table AT_wind elm done in 159s
 table RO_load elm done in 159s
 table RO_solar elm done in 154s
 table RO_wind elm done in 153s
+table BE_solar lgb done in 1040s
+table BE_wind lgb done in 1117s
+table CZ_load lgb done in 1169s
+table BE_load lgb done in 1196s
+table CZ_solar lgb done in 1020s
+table AT_solar lgb done in 1089s
+table CZ_wind lgb done in 1197s
+table AT_load lgb done in 1237s
+table AT_wind lgb done in 1096s
+table RO_solar lgb done in 999s
+table RO_wind lgb done in 1063s
+table RO_load lgb done in 1219s
