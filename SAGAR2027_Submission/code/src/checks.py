@@ -33,6 +33,31 @@ def spreads(T, protocol_algo="RS", opt_protocol="P2", tasks=None):
     return a, b
 
 
+def extra(raw, years):
+    """Numbers asked for in a second review: gain over defaults, nMAE, medians, restart effect."""
+    lgb = raw[(raw.learner == "lgb") & (raw.budget == 50) & raw.year.isin(years)]
+    T = means(raw, "lgb", years)
+    a, b = spreads(T)
+    out = {"median_protocol_spread": float(a.median()), "median_optimizer_spread": float(b.median())}
+    mae = means(raw.assign(test=raw.test_mae), "lgb", years)
+    am, bm = spreads(mae)
+    out["nmae"] = {"protocol": float(am.mean()), "optimizer": float(bm.mean()), "test": paired(am - bm),
+                   "series_P1_worse_than_P2": int((mae[("P1", "RS")] > mae[("P2", "RS")]).sum())}
+    out["series_P1_worse_than_P2"] = int((T[("P1", "RS")] > T[("P2", "RS")]).sum())
+    base = pd.read_csv(RESULTS / "baselines.csv")
+    base = base[(base.model == "lightgbm-default") & base.year.isin(years)].groupby("task").rmse.mean()
+    for proto in ("P1", "P2"):
+        g = 100 * (base - T[(proto, "RS")].reindex(base.index)) / base
+        out[f"gain_over_default_{proto}"] = {"mean": float(g.mean()), "median": float(g.median())}
+    nr = pd.read_csv(RESULTS / "no_restart.csv")
+    nr = nr[(nr.learner == "lgb") & nr.year.isin(years)].groupby("optimizer").test.mean()
+    with_restart = lgb[(lgb.protocol == "P2") & lgb.optimizer.isin(nr.index)].groupby("optimizer").test.mean()
+    out["no_restart_max_change_pct"] = float((100 * (nr - with_restart) / with_restart).abs().max())
+    ea, eb = spreads(means(raw, "elm", years), tasks=[t for t in data.TASKS if t != "FR_solar"])
+    out["elm_without_FR_solar"] = {"protocol": float(ea.mean()), "optimizer": float(eb.mean())}
+    return out
+
+
 def main():
     raw = pd.read_csv(RESULTS / "raw_results.csv.gz")
     prim = list(data.PRIMARY_YEARS)
@@ -63,6 +88,7 @@ def main():
             m = ((h >= 23) | (h <= 2)) & (s.index.year == y)
             night[f"{c}_{y}"] = int((s[m] > 0.02 * s.max()).sum())
     out["night_solar_hours_above_2pct_of_max"] = night
+    out["extra"] = extra(raw, prim)
     (RESULTS / "review_checks.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 

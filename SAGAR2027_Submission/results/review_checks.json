@@ -72,5 +72,39 @@
   "ES_2018": 526,
   "ES_2019": 654,
   "ES_2020": 527
+ },
+ "extra": {
+  "median_protocol_spread": 1.476930070223648,
+  "median_optimizer_spread": 0.2455163109600459,
+  "nmae": {
+   "protocol": 1.7344502977111311,
+   "optimizer": 0.5722657501438352,
+   "test": {
+    "n": 12,
+    "mean": 1.1621845475672958,
+    "median": 0.8096741837487689,
+    "ci_low": 0.5979930382726464,
+    "ci_high": 1.8820912888663712,
+    "n_positive": 11,
+    "n_negative": 1,
+    "p": 0.0009765625,
+    "rank_biserial": 0.9743589743589743
+   },
+   "series_P1_worse_than_P2": 12
+  },
+  "series_P1_worse_than_P2": 12,
+  "gain_over_default_P1": {
+   "mean": 1.386100427804781,
+   "median": 0.7655724250132104
+  },
+  "gain_over_default_P2": {
+   "mean": 2.8645542147963354,
+   "median": 3.104321637409912
+  },
+  "no_restart_max_change_pct": 0.0418536694616726,
+  "elm_without_FR_solar": {
+   "protocol": 0.9862080971811141,
+   "optimizer": 0.9793011683743984
+  }
  }
 }

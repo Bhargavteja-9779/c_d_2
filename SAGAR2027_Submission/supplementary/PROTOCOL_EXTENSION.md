@@ -75,6 +75,11 @@ rate {3e-4, 1e-3, 3e-3, 1e-2}, width {64, 256}, residual blocks {1, 3}, dropout 
 
 With 160 configurations a budget of 50 covers 31 % of the grid, which limits what D3 can show.
 
+## Change of scope (30 December 2026)
+E4 (weather inputs) and E5 (deep network) were **not run**. They were dropped at the author's request, to
+keep one six-page paper, before any model was fitted with weather inputs or on the deep grid (apart from
+the timing check above). Their code remains in the repository. E1, E2 and E3 go ahead unchanged.
+
 ## Reporting
 Every hypothesis is reported with its result, whether or not it is supported. Anything added after
 seeing results is labelled exploratory.

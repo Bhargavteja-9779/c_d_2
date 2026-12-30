@@ -179,6 +179,7 @@ class Paper:
                 par.paragraph_format.first_line_indent = 0
                 par.alignment = side[align[j]]
                 self._runs(par, value, size=8.5, bold=i == 0 or i in bold_rows)
+                par.paragraph_format.keep_with_next = i < len(rows) - 1   # keep the table on one page
                 edges = {}
                 if i == 0:
                     edges = {"top": 12, "bottom": 6}
