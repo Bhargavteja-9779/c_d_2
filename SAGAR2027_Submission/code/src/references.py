@@ -1,4 +1,4 @@
-"""Bibliography. Metadata checked against Crossref, arXiv or OpenAlex on 29 Dec 2026."""
+"""Bibliography. Metadata checked against Crossref, DataCite, arXiv or OpenAlex on 29-30 Dec 2026."""
 
 REFS = {
  "hong2016tut": "T. Hong and S. Fan, \"Probabilistic electric load forecasting: A tutorial review,\" *Int. J. Forecast.*, vol. 32, no. 3, pp. 914-938, 2016. doi: 10.1016/j.ijforecast.2015.11.011.",
@@ -33,4 +33,15 @@ REFS = {
  "caruana2004": "R. Caruana, A. Niculescu-Mizil, G. Crew, and A. Ksikes, \"Ensemble selection from libraries of models,\" in *Proc. 21st Int. Conf. Machine Learning (ICML)*, 2004. doi: 10.1145/1015330.1015432.",
  "demsar2006": "J. Demšar, \"Statistical comparisons of classifiers over multiple data sets,\" *J. Mach. Learn. Res.*, vol. 7, pp. 1-30, 2006.",
  "wilcoxon1945": "F. Wilcoxon, \"Individual comparisons by ranking methods,\" *Biometrics Bull.*, vol. 1, no. 6, pp. 80-83, 1945. doi: 10.2307/3001968.",
+ "sun2011": 'Q. Sun and B. Pfahringer, "Bagging ensemble selection," in *AI 2011: Advances in Artificial Intelligence*, 2011, pp. 251-260. doi: 10.1007/978-3-642-25832-9_26.',
+ "mustafa2020": 'B. Mustafa, C. Riquelme, J. Puigcerver, A. S. Pinto, D. Keysers, and N. Houlsby, "Deep ensembles for low-data transfer learning," arXiv:2010.06866, 2020.',
+ "shchur2023": 'O. Shchur *et al.*, "AutoGluon-TimeSeries: AutoML for probabilistic time series forecasting," in *Proc. 2nd Int. Conf. Automated Machine Learning (AutoML)*, 2023.',
+ "breiman1996": 'L. Breiman, "Bagging predictors," *Mach. Learn.*, vol. 24, no. 2, pp. 123-140, 1996. doi: 10.1007/BF00058655.',
+ "carlstein1986": 'E. Carlstein, "The use of subseries values for estimating the variance of a general statistic from a stationary sequence," *Ann. Stat.*, vol. 14, no. 3, pp. 1171-1179, 1986. doi: 10.1214/aos/1176350057.',
+ "hubicka2019": 'K. Hubicka, G. Marcjasz, and R. Weron, "A note on averaging day-ahead electricity price forecasts across calibration windows," *IEEE Trans. Sustain. Energy*, vol. 10, no. 1, pp. 321-323, 2019. doi: 10.1109/TSTE.2018.2869557.',
+ "marcjasz2018": 'G. Marcjasz, T. Serafin, and R. Weron, "Selection of calibration windows for day-ahead electricity price forecasting," *Energies*, vol. 11, no. 9, art. 2364, 2018. doi: 10.3390/en11092364.',
+ "holttinen2012": 'H. Holttinen *et al.*, "Methodologies to determine operating reserves due to increased wind power," *IEEE Trans. Sustain. Energy*, vol. 3, no. 4, pp. 713-723, 2012. doi: 10.1109/TSTE.2012.2208207.',
+ "he2016": 'K. He, X. Zhang, S. Ren, and J. Sun, "Deep residual learning for image recognition," in *Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR)*, 2016, pp. 770-778. doi: 10.1109/CVPR.2016.90.',
+ "kingma2015": 'D. P. Kingma and J. Ba, "Adam: A method for stochastic optimization," in *Proc. 3rd Int. Conf. Learning Representations (ICLR)*, 2015. arXiv:1412.6980.',
+ "nasapower": 'NASA Langley Research Center, "Prediction Of Worldwide Energy Resources (POWER) project, hourly data service," funded through the NASA Earth Science Division. [Online]. Available: https://power.larc.nasa.gov/ (accessed Dec. 30, 2026).',
 }
