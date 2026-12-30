@@ -80,6 +80,10 @@ E4 (weather inputs) and E5 (deep network) were **not run**. They were dropped at
 keep one six-page paper, before any model was fitted with weather inputs or on the deep grid (apart from
 the timing check above). Their code remains in the repository. E1, E2 and E3 go ahead unchanged.
 
+**Update, 09:37 UTC the same day:** the author asked for everything possible by the evening, so E4
+(weather inputs) is reinstated, unchanged, to run after the new-country analysis. No model had been
+fitted with weather inputs. E5 (deep network) stays dropped for lack of time.
+
 ## Reporting
 Every hypothesis is reported with its result, whether or not it is supported. Anything added after
 seeing results is labelled exploratory.
