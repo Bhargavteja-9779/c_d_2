@@ -1,0 +1,7 @@
+Model,Load,Solar,Wind
+Persistence (168 h),8.55,76.35,107.37
+Ridge regression,5.75,50.08,63.29
+"MLP, tuned",4.38,50.32,63.66
+"LightGBM, default",4.47,53.50,65.93
+"ELM, tuned (P2)",4.45,50.74,63.21
+"LightGBM, tuned (P2)",4.36,51.51,64.65

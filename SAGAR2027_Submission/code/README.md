@@ -36,6 +36,12 @@ python src/manuscript.py
 Rebuilds `manuscript/SAGAR2027_Manuscript.docx` from the result files.
 
 ```bash
+python src/manuscript_short.py
+```
+
+Builds the 7-page version, `manuscript/SAGAR2027_Manuscript_short.docx`, from the same results.
+
+```bash
 pytest -q
 ```
 

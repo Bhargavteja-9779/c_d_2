@@ -1,0 +1,7 @@
+Setting,Protocols (%),Algorithms (%),Series with protocols larger,p
+"LightGBM, primary",1.67,0.57,11/12,0.003
+"LightGBM, 20 evaluations",1.26,0.65,10/12,0.027
+"LightGBM, 100 evaluations",1.76,0.52,10/12,0.002
+"LightGBM, 2020",2.36,0.80,10/12,0.009
+"ELM, 2018-2019",3.84,1.57,9/12,0.470
+"ELM, 2020",6.09,4.20,9/12,0.176

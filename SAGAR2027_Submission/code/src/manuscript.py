@@ -200,11 +200,11 @@ Corresponding author: [e-mail]
     return head + front + "\n" + res
 
 
-def assemble(text: str) -> str:
+def assemble(text: str, require_all: bool = True) -> str:
     """Number figures, tables and citations in order of appearance and insert them."""
     fig_order = re.findall(r"\{figure:(\w+)\}", text)
     tab_order = re.findall(r"\{table:(\w+)\}", text)
-    for name in FIGURES:
+    for name in FIGURES if require_all else []:
         assert name in fig_order, f"figure {name} not placed"
     for n, name in enumerate(fig_order, 1):
         file, caption, width = FIGURES[name]
@@ -237,7 +237,7 @@ def assemble(text: str) -> str:
     text += "\n" + "\n\n".join(f"::: {{custom-style=\"Bibliography\"}}\n\\[{i}\\] {REFS[k]}\n:::"
                                for i, k in enumerate(order, 1)) + "\n"
     unused = sorted(set(REFS) - set(order))
-    if unused:
+    if unused and require_all:
         print("references not cited:", unused)
     assert not re.search(r"\{(fig|tab|figure|table):", text), "unresolved placeholder"
     return text

@@ -1,0 +1,4 @@
+Protocol,LightGBM: difference (%) [95 % CI],LightGBM: Holm p,ELM: difference (%) [95 % CI],ELM: Holm p
+P1 recent (2 months),"+1.53 [+0.98, +2.20]",0.001,"+3.41 [+0.14, +9.40]",0.103
+P3 rolling origin,"+0.00 [-0.15, +0.20]",0.233,"-0.03 [-0.11, +0.09]",0.259
+P4 shuffled days,"+0.38 [+0.18, +0.62]",0.007,"+0.26 [-0.17, +0.72]",0.380
