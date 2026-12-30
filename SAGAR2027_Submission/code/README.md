@@ -47,6 +47,7 @@ python src/manuscript_6p.py
 
 Builds the 6-page version in the conference template. Put the template from the organisers at
 `data/template.docx` (it is not redistributed here); LibreOffice is needed for the page count.
+Author details are read from `data/authors.json` if present (not committed); `--anonymous` ignores it.
 
 ```bash
 pytest -q
