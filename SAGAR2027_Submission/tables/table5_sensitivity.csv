@@ -1,0 +1,9 @@
+Setting,Protocol spread (%),Temporal protocols only (%),Optimiser spread (%),Series with protocol > optimiser,p
+"LightGBM, 2018-2019, budget 50 (primary)",1.67,1.63,0.57,11/12,0.003
+"LightGBM, budget 20",1.26,1.24,0.65,10/12,0.027
+"LightGBM, budget 100",1.76,1.70,0.52,10/12,0.002
+"LightGBM, 2018 only",2.15,1.91,0.67,11/12,0.005
+"LightGBM, 2019 only",1.57,1.48,0.71,9/12,0.009
+"LightGBM, 2020 (stress)",2.36,2.18,0.80,10/12,0.009
+"ELM, 2018-2019",3.84,3.65,1.57,9/12,0.470
+"ELM, 2020 (stress)",6.09,4.76,4.20,9/12,0.176

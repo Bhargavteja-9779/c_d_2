@@ -1,0 +1,13 @@
+# Record of the fixed settings. The values are defined in src/ and repeated here for readers.
+data: {release: "2020-10-06", resolution: 60min, start: 2015-01-01, end: 2020-09-30}
+series: {countries: [DE, FR, GB, ES], targets: [load, solar, wind]}
+test_years: {primary: [2018, 2019], stress: [2020]}
+protocols: [P1_recent, P2_full_year, P3_rolling_origin, P4_shuffled_days]
+budgets: [20, 50, 100]
+seeds: "0-49"
+lightgbm_grid: {learning_rate: [0.02, 0.05, 0.1, 0.2], num_leaves: [7, 15, 31, 63],
+                min_data_in_leaf: [5, 20, 80, 320], feature_fraction: [0.6, 1.0],
+                rounds: [25, 50, 100, 200, 400]}
+elm_grid: {hidden: [50, 100, 200, 400, 800], scale: [0.03, 0.1, 0.2, 0.3, 0.5, 1, 2, 3],
+           ridge: [1.0e-6, 1.0e-5, 1.0e-4, 1.0e-3, 1.0e-2, 0.1, 1, 10, 100]}
+population_size: 10

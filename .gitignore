@@ -3,3 +3,7 @@ cache/
 __pycache__/
 *.pyc
 .pytest_cache/
+cache_quick/
+quick_results/
+*.tmp
+SAGAR2027_Submission/results/logs/*.done

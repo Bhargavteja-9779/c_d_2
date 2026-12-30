@@ -1,0 +1,9 @@
+Learner,Protocol,Test nRMSE vs P2 (%) [95 % CI],Holm p,"Spearman (val, test)",Selection gap (%)
+LightGBM,P1 recent holdout,"+1.53 [+0.98, +2.20]",0.001,0.799,3.55
+LightGBM,P2 full-year holdout,reference,-,0.890,1.46
+LightGBM,P3 rolling origin,"+0.00 [-0.15, +0.20]",0.233,0.904,1.73
+LightGBM,P4 shuffled days,"+0.38 [+0.18, +0.62]",0.007,0.858,2.10
+ELM,P1 recent holdout,"+3.41 [+0.14, +9.40]",0.103,0.914,10.17
+ELM,P2 full-year holdout,reference,-,0.951,1.59
+ELM,P3 rolling origin,"-0.03 [-0.11, +0.09]",0.259,0.952,1.41
+ELM,P4 shuffled days,"+0.26 [-0.17, +0.72]",0.380,0.950,2.84

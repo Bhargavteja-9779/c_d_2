@@ -1,0 +1,9 @@
+lightgbm==4.7.0
+matplotlib==3.11.2
+numpy==2.5.3
+optuna==5.1.0
+pandas==3.0.5
+pytest==9.1.1
+python-docx==1.2.0
+scikit-learn==1.10.0
+scipy==1.18.1

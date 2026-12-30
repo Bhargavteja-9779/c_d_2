@@ -15,6 +15,8 @@ import data  # noqa: E402
 
 CACHE = data.ROOT / "cache"
 
+CLIP = 5.0  # standardised inputs are limited to +/- CLIP training standard deviations
+
 # LightGBM grid: order of axes = (lr, leaves, min_data, feature_fraction, rounds)
 LGB_AXES = {"learning_rate": [0.02, 0.05, 0.1, 0.2],
             "num_leaves": [7, 15, 31, 63],
@@ -70,12 +72,12 @@ class ELMFamily:
     def __init__(self, X, y, seed=0):
         self.xm, self.xs = X.mean(0), X.std(0) + 1e-9
         self.mu, self.sd = y.mean(), y.std()
-        self.Z = ((X - self.xm) / self.xs).astype(np.float64)
+        self.Z = np.clip((X - self.xm) / self.xs, -CLIP, CLIP).astype(np.float64)
         self.t = (y - self.mu) / self.sd
         self.seed = seed
 
     def predict_all(self, Xe):
-        Ze = (Xe - self.xm) / self.xs
+        Ze = np.clip((Xe - self.xm) / self.xs, -CLIP, CLIP)
         n, d = self.Z.shape
         ridges = np.array(ELM_AXES["ridge"])
         out = np.empty((int(np.prod(shape("elm"))), len(Xe)), np.float32)

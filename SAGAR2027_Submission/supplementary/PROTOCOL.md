@@ -50,3 +50,19 @@ Unit of analysis: the series (n = 12), averaging over seeds and test years, beca
 seeds and hours are not independent evidence. Two-sided Wilcoxon signed-rank test,
 Holm correction within each family, rank-biserial effect size, bootstrap 95 % CI over
 series. Sensitivity check: n = 4 countries is reported descriptively.
+
+## Amendment 1 (before any result was computed)
+A dry run on a random table showed that DE, GWO and WOA collapse on a discrete grid and
+leave 30-70 % of the budget unused. Population methods are therefore restarted, keeping
+their evaluation memory, after 100 consecutive re-visits. A no-restart run is reported
+as a sensitivity analysis.
+
+## Amendment 2 (after the first full run)
+The first run exposed a preprocessing fault. French solar data contain non-zero night
+values in summer 2018; the "previous-day minimum" input is almost constant in training,
+so its standardised value became extreme, saturated the ELM and produced constant
+predictions of 23.8 GW. Standardised inputs are now clipped to +/-5 for the ELM, ridge and
+MLP (LightGBM does not standardise). The MLP reference is also tuned on the P2 year
+(L2 penalty and epochs) because the untuned network was worse than ridge regression.
+ELM and reference-model results were recomputed; the unclipped results are kept in
+results/before_amendment2/. LightGBM results are unaffected.
